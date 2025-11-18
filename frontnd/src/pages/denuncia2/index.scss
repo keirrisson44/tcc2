@@ -1,0 +1,246 @@
+.denuncia2 {
+
+  background-color: #0B3D91;
+  width: 500px;
+  height: 2100px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  color: white;
+  position: relative;
+  margin-top: 20px;
+
+.logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    img {
+      width: 200px;
+      height: auto;
+    }
+
+     .saida {
+    position: absolute;
+    margin-top: -20px;
+    right: 30px;
+    background-color: #e40000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #b80000;
+      transform: scale(1.05);
+    }
+  }
+  }
+.introducao{
+    display: flex;
+}
+
+.ww{
+   text-align: center;
+      color: #fab41d;
+    text-shadow: 3px 5px 5px black;
+    font-size: 20px;
+    text-transform: lowercase;
+    font-weight: 300;
+    font-family: "Krona One",sans-serif;
+    margin-top: 50px;
+    margin-bottom: 70px;
+}
+.we{
+    margin-top: 10px ;
+    color: #fab41d;
+    text-shadow: 3px 5px 5px black;
+    font-size: 20px;
+    text-transform: lowercase;
+    margin-top: 20px;
+    font-weight: 300;
+    font-family: "Krona One",sans-serif;
+    margin-top: 100px;
+}
+.file-upload {
+    width: 100%;
+    height: 100px;
+    background-color: #ccc;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 14px;
+    margin-top: 10px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #bbb;
+    }
+  }
+
+  .submit-btn {
+    background-color: yellow;
+    color: black;
+    font-weight: bold;
+    border: none;
+    width: 150px;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #e6d200;
+    }
+  }
+
+
+.denuncia2 {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+
+.oii{
+    width: 400px;
+    height: 30px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+    font-family: "Inder";
+    font-weight: 500px;
+}
+
+.denuncia2 h3 {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 8px 0 6px 0;
+  font-size: 16px;
+}
+
+
+.denuncia2 h4 {
+  color: #dfe8ff;
+  font-size: 12px;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e9f0ff;
+  font-size: 14px;
+}
+
+
+.radio-group input[type="radio"],
+.radio-group input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #e9f0ff;
+  background: #0b3d91;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.radio-group input[type="checkbox"] {
+  border-radius: 4px; 
+}
+
+.radio-group input[type="radio"]:checked {
+  background: #e9f0ff;
+  box-shadow: inset 0 0 0 4px #949490;
+}
+
+.radio-group input[type="checkbox"]:checked {
+  background: #e9f0ff;
+  box-shadow: inset 0 0 0 4px #949490;
+}
+
+
+.file-upload {
+  width: 100%;
+  height: 110px;
+  background-color: #e7e7e7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+  border: 2px dashed rgba(0,0,0,0.06);
+}
+
+
+.submit-btn {
+  background-color: #f7df00;
+  color: #000000;
+  font-weight: 700;
+  border: none;
+  width: 140px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+}
+
+.denunciaa,
+.dados-da-vitima,
+.Endereco,
+.dados-agressor,
+.detalhes-do-ocorrido {
+  display: block;
+  margin-bottom: 14px;
+}
+
+
+@media (max-width: 520px) {
+  .denuncia2 {
+    padding: 16px;
+    width: calc(100% - 32px);
+  }
+  .logo img { width: 140px; }
+}
+.erro {
+  color: #ff4d4d;
+  font-size: 13px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.mensagem {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+
+}
