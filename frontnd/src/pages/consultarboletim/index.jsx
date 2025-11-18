@@ -6,6 +6,7 @@ export default function Consultar() {
   const [protocolo, setProtocolo] = useState("");
   const [boletim, setBoletim] = useState(null);
   const [erro, setErro] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const toggleMenu = () => setMenuAberto(!menuAberto);
 
@@ -32,19 +33,29 @@ export default function Consultar() {
         return;
       }
 
+      setLoading(true);
       const url = `http://localhost:5000/ocorrencia/boletim/${protocolo}`;
-      const resp = await fetch(url);
+      const token = localStorage.getItem("token"); // Token do login
+      const resp = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
 
       if (!resp.ok) {
-        setErro("Boletim não encontrado.");
+        if (resp.status === 404) setErro("Boletim não encontrado.");
+        else setErro("Erro ao consultar boletim.");
+        setLoading(false);
         return;
       }
 
       const data = await resp.json();
-      setBoletim(data[0]); 
+      setBoletim(Array.isArray(data) ? data[0] : data);
+      setLoading(false);
     } catch (err) {
       console.error(err);
       setErro("Erro ao conectar com o servidor.");
+      setLoading(false);
     }
   }
 
@@ -73,7 +84,9 @@ export default function Consultar() {
           value={protocolo}
           onChange={e => setProtocolo(e.target.value)}
         />
-        <button onClick={consultarBoletim}>Consultar</button>
+        <button onClick={consultarBoletim} disabled={loading}>
+          {loading ? "Carregando..." : "Consultar"}
+        </button>
       </div>
 
       {erro && <p className="erro">{erro}</p>}

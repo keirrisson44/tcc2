@@ -3,6 +3,7 @@ import AgressorController from "./controller/AgressorController.js";
 import OcorrenciaController from "./controller/OcorrenciaController.js";
 import VitimaController from "./controller/VitimaController.js";
 import UsuarioController from "./controller/UsuarioController.js"; 
+import AdiminController from "./controller/AdiminController.js"; 
 import axios from "axios";
 
 export function adicionarRotas(api) {
@@ -11,7 +12,7 @@ export function adicionarRotas(api) {
   api.use('/agressor', AgressorController);
   api.use('/ocorrencia', OcorrenciaController);
   api.use('/vitima', VitimaController);
-
+  api.use('/adimin', AdiminController);
   
   api.use('/usuario', UsuarioController);  
 

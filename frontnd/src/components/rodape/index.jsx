@@ -7,7 +7,7 @@ export default function Rodape({ titulo1, titulo2, linkUrl, linkUrl2,  insta, im
       <div className='conteudo'>
         <div className='coluna'>
           <h3>{titulo1}</h3>
-          <Link to={linkUrl} className='Linkk'>complementar boletim</Link>
+          <Link to={linkUrl} className='Linkk'>Denunciar</Link>
           <Link to={linkUrl2} className='Linkk'>Consultar boletim</Link>
         </div>
 

@@ -9,6 +9,7 @@ import Login from './pages/login/index.jsx';
 import Consultar from './pages/consultarboletim/index.jsx';
 import Cadastrar from './pages/Cadastrar/index.jsx';
 
+
 export default function Navegacao() {
 
     return(

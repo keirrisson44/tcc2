@@ -63,15 +63,15 @@ export default function Denuncia1() {
 
       <br /><br />
 
-   <Rodape
-     titulo1="Serviços Disponíveis"
-     linkUrl="/complementar"
-     linkUrl2="/"
-     titulo2="contato"
-     insta="luzporelas@gmail.com"
-     img1="image/likdin.png"
-     img2="image/intagram.png"
-     img3="image/facbo.png"
+    <Rodape
+    titulo1="Serviços Disponíveis"
+    linkUrl="/denuncia2"
+    linkUrl2="/Adimin"
+    titulo2="contato"
+    insta="luzporelas@gmail.com"
+    img1="image/likdin.png"
+    img2="image/intagram.png"
+    img3="image/facbo.png"
 />
 
       

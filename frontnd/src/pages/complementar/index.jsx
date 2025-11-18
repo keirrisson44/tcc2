@@ -1,23 +1,57 @@
+import { useState } from "react";
 import './index.scss';
 
 export default function Complementar() {
+  const [boletim, setBoletim] = useState(null);
+  const [idVitima, setIdVitima] = useState(""); 
 
-     function sairRapido() {
+  function sairRapido() {
     window.location.href = "https://www.google.com";
+  }
+
+  async function consultarBoletim() {
+    if (!idVitima) return;
+    try {
+      const resp = await fetch(`http://localhost:3000/boletim/${idVitima}`);
+      if (!resp.ok) {
+        alert("Boletim não encontrado");
+        return;
+      }
+      const data = await resp.json();
+      setBoletim(data[0]);
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao consultar boletim");
+    }
   }
 
   return (
     <div className="container">
       <div className="logo">
         <img src="image/elas.png" alt="Logo Luz por Elas" />
-        <button className="saida" onClick={sairRapido}>
-        saída rápida
-      </button>
+        <button className="saida" onClick={sairRapido}>saída rápida</button>
       </div>
 
       <h1>Complementar boletim</h1>
 
-      <p>Para complementar um boletim de ocorrência, preencha as informações abaixo:</p>
+      <label htmlFor="idVitima">ID da Vítima</label>
+      <input
+        type="number"
+        id="idVitima"
+        value={idVitima}
+        onChange={(e) => setIdVitima(e.target.value)}
+      />
+      <button onClick={consultarBoletim}>Consultar Boletim</button>
+
+      {boletim && (
+        <div className="boletim-info">
+          <h2>Boletim encontrado:</h2>
+          <p><strong>ID Vítima:</strong> {boletim.id_vitima}</p>
+          <p><strong>Protocolo:</strong> {boletim.num_protoc_boletim}/{boletim.ano_protoc_boletim}</p>
+          <p><strong>Info:</strong> {boletim.novas_info_agracao}</p>
+          <p><strong>Documento:</strong> {boletim.CPF_RG}</p>
+        </div>
+      )}
 
       <label htmlFor="protocolo">Número Protocolo do Boletim</label>
       <div className="row">
@@ -43,12 +77,8 @@ export default function Complementar() {
         Quer tentar encontrar seu boletim de ocorrência na versão anterior da Delegacia Eletrônica?
       </label>
       <div className="radio-group">
-        <label>
-          <input type="radio" name="buscar" value="Sim" /> Sim
-        </label>
-        <label>
-          <input type="radio" name="buscar" value="Não" /> Não
-        </label>
+        <label><input type="radio" name="buscar" value="Sim" /> Sim</label>
+        <label><input type="radio" name="buscar" value="Não" /> Não</label>
       </div>
 
       <label>Enviar novas imagens</label>

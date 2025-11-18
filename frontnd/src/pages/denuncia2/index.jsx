@@ -53,48 +53,54 @@ export default function Denuncia2() {
 
     try {
       const token = localStorage.getItem("token");
+      if (!token) {
+        setMensagem("Você precisa estar logado para enviar uma denúncia.");
+        return;
+      }
 
-      const resposta = await api.post(
-        "/vitima/adicionar",
-        {
-          nome_completo: form.nome,
-          telefone_email: form.contato,
-          CEP_vitima: form.cep,
-          bairro: form.bairro,
-          rua: form.rua,
-          num_residencia: form.numero,
-          complemento: null,
-          CPF_RG: form.cpf,
-          idade: form.idade,
-          genero: null,
-          convive_agressor: null,
-          qnd_ocorreu: form.data,
+      // Monta o objeto com os tipos corretos
+      const novaVitima = {
+        nome_completo: form.nome,
+        telefone_email: form.contato || null,
+        CEP_vitima: form.cep,
+        bairro: form.bairro,
+        rua: form.rua,
+        num_residencia: parseInt(form.numero, 10),
+        complemento: null,
+        CPF_RG: form.cpf,
+        idade: parseInt(form.idade, 10),
+        genero: null,
+        convive_agressor: null,
+        qnd_ocorreu: form.data,
+      };
+
+      const resposta = await api.post("/vitima/adicionar", novaVitima, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      });
 
-      console.log("ID gerado:", resposta.data.novoId);
+      // ✅ Usa o ID retornado pelo backend
+      const idDenuncia = resposta.data.id;
+      console.log("ID gerado:", idDenuncia);
 
       setMensagem("Denúncia registrada com sucesso!");
 
-   
-      const protocolo = Math.floor(100000 + Math.random() * 900000);
-
       navigate("/denunciaEnviada", {
-        state: { protocolo, bairro: form.bairro },
+        state: { protocolo: idDenuncia, bairro: form.bairro },
       });
 
     } catch (err) {
       console.error("Erro ao enviar denúncia:", err);
-      setMensagem("Erro ao enviar denúncia. Tente novamente.");
+      if (err.response && err.response.data?.erro) {
+        setMensagem(err.response.data.erro);
+      } else {
+        setMensagem("Erro ao enviar denúncia. Tente novamente.");
+      }
     }
   }
 
-   function sairRapido() {
+  function sairRapido() {
     window.location.href = "https://www.google.com";
   }
 
@@ -103,8 +109,8 @@ export default function Denuncia2() {
       <div className="logo">
         <img src="image/elas.png" alt="Logo Luz por Elas" />
         <button className="saida" onClick={sairRapido}>
-        saída rápida
-      </button>
+          saída rápida
+        </button>
       </div>
 
       <h1 className="ww">Registro de Violência Doméstica Contra a Mulher</h1>
@@ -119,7 +125,6 @@ export default function Denuncia2() {
 
       <form onSubmit={handleSubmit}>
         <div className="denunciaa">
-
           <div className="dados-da-vitima">
             <h3>Nome completo</h3>
             <input
@@ -161,7 +166,6 @@ export default function Denuncia2() {
             />
           </div>
 
-  
           <div className="Endereco">
             <h3>CEP</h3>
             <input
@@ -204,7 +208,6 @@ export default function Denuncia2() {
             {erros.numero && <p className="erro">{erros.numero}</p>}
           </div>
 
-        
           <div className="detalhes-do-ocorrido">
             <h3 className="h33">Detalhes da ocorrência</h3>
 
@@ -228,16 +231,12 @@ export default function Denuncia2() {
             />
             {erros.data && <p className="erro">{erros.data}</p>}
 
-            <h3>Envie fotos ou provas</h3>
-            <div className="file-upload">📎 Enviar arquivo</div>
-
             <button type="submit" className="submit-btn">
               Enviar Denúncia
             </button>
 
             {mensagem && <p className="mensagem">{mensagem}</p>}
           </div>
-
         </div>
       </form>
     </div>

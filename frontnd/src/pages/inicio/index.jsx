@@ -72,8 +72,8 @@ export default function App() {
 
      <Rodape
     titulo1="Serviços Disponíveis"
-    linkUrl="/complementar"
-    linkUrl2="/consultarboletim"
+    linkUrl="/denuncia1"
+    linkUrl2="/Adimin"
     titulo2="contato"
     insta="luzporelas@gmail.com"
     img1="image/likdin.png"

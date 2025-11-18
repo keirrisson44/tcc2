@@ -1,29 +1,75 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './index.scss';
+import axios from "axios";
 
 export default function Adimin() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
 
-    return(
-        <div className='Adimin'>
+  const navigate = useNavigate();
 
-            <img className='logo' src="image/elas.png"/>
+  async function handleLogin(e) {
+    e.preventDefault();
 
-            <button className='login'>Login</button>
 
-            <div className='cadastro'>
+    if (!email || !senha) {
+      setMensagem("Preencha todos os campos obrigatórios!");
+      return;
+    }
 
-                <img className='cadeado' src="image/image 20.png"/>
+    try {
+      const response = await axios.post("http://localhost:5000/adimin/login", {
+        email,
+        senha
+      });
 
-                <h2>Usuario</h2>
-                <input className='inputt1' type="text" />
+      setMensagem(response.data.mensagem);
+ 
+      localStorage.setItem("token", response.data.token);
 
-                <h3>senha</h3>
-                <input className='inputt2' type="text" />
+      navigate("/consultarboletim");
 
-                <button className='botas'>Entra</button>
+    } catch (err) {
+      console.error(err);
+      if (err.response && err.response.data.erro) {
+        setMensagem(err.response.data.erro);
+      } else {
+        setMensagem("Erro ao tentar logar!");
+      }
+    }
+  }
 
-            </div>
-            
+  return(
+    <div className='Adimin'>
+      <img className='logo' src="image/elas.png" alt="Logo" />
 
-        </div>
-    )
+      <form className='cadastro' onSubmit={handleLogin}>
+        <img className='cadeado' src="image/image 20.png" alt="Cadeado"/>
+
+        <h2>Email</h2>
+        <input
+          className='inputt1'
+          type="email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          placeholder="Digite seu email"
+        />
+
+        <h3>Senha</h3>
+        <input
+          className='inputt2'
+          type="password"
+          value={senha}
+          onChange={e => setSenha(e.target.value)}
+          placeholder="Digite sua senha"
+        />
+
+        <button className='botas' type="submit">Entrar</button>
+
+        {mensagem && <p className="mensagem">{mensagem}</p>}
+      </form>
+    </div>
+  )
 }
